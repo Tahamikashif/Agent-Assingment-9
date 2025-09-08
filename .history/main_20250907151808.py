@@ -1,0 +1,8 @@
+from agents import Agent,Runner,OpenAIChatCompletionsModel
+from openai import AsyncOpenAI
+from dotenv import load_dotenv
+import os
+
+load_dotenv(override=True)
+gemini_api = os.getenv("GEMINI_API_KEY")
+if not g

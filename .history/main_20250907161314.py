@@ -1,0 +1,17 @@
+from Configure import Agent,Model,Runner,asyncio
+from bilal_fareed_code.
+
+TriageAgent:Agent = Agent(name="Assistant",instructions=""" 
+        You are helful Assistant
+            -You check user query how to related from HotelBookAgent or HotelInfo can handoff.
+                     
+                     """
+                     
+                     ,model=Model,handoffs=[HotelBookAgent,HotelInfo])
+
+async def main():
+    result = await Runner.run(starting_agent=TriageAgent,input=input("Enter your sentences "))
+    print(result.final_output)
+
+if __name__ == "__main__":
+    asyncio.run(main())

@@ -1,0 +1,47 @@
+from agents import Agent,function_tool
+from Configure import Model
+
+
+
+hotels_data = {
+    "karachi": [
+        {"name": "Pearl Continental Karachi", "location": "Club Road", "rating": 5,"price":2000},
+        {"name": "Mövenpick Hotel", "location": "Club Road", "rating": 5,"price":3000},
+        {"name": "Marriott Karachi", "location": "Abdullah Haroon Road", "rating": 5,"price":5000},
+        {"name": "Avari Towers", "location": "Fatima Jinnah Road", "rating": 5,"price":6000},
+        {"name": "Regent Plaza", "location": "Shahrah-e-Faisal", "rating": 4,"price":7000},
+        {"name": "Hotel Mehran", "location": "Shahrah-e-Faisal", "rating": 4,"price":9000},
+        {"name": "Beach Luxury Hotel", "location": "M.T. Khan Road", "rating": 4,"price":20000},
+        {"name": "Ambassador Hotel", "location": "Saddar", "rating": 3,"price":2000},
+        {"name": "Hotel Crown Inn", "location": "Shahrah-e-Liaquat", "rating": 3},
+        {"name": "Royal Inn Hotel", "location": "Gulshan-e-Iqbal", "rating": 3},
+    ],
+    "dodariya": [
+        {"name": "Kolachi", "location": "Do Darya, DHA", "rating": 5},
+        {"name": "Charcoal BBQ n Grill", "location": "Do Darya, DHA", "rating": 5},
+        {"name": "Kababi", "location": "Do Darya, DHA", "rating": 4},
+        {"name": "Al Habib Restaurant", "location": "Do Darya, DHA", "rating": 4},
+    ]
+}
+
+@function_tool
+def HotelB(query:str):
+
+    if hotels_data == query["karachi"].lower():
+        hotels_data["karachi"] 
+
+    elif hotels_data == query["dodariya" or "DoDariya"].lower():
+        hotels_data["dodariya"]
+
+    else:
+        return f"Sorry do not have information about yourquestion"
+
+       
+HotelInfo = Agent(name="Hotel Information Assistant",instructions="""
+
+    you are strictly Hotel Information Assistant
+    -if user ask Hotel realted give Hotel list
+    - if user any malicious query not response rejected
+
+
+""",model=Model)
